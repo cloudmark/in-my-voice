@@ -70,6 +70,8 @@ Useful options:
 
 Every answer is followed straight away by a short table of statistics: what the check did to each paragraph, how many words the rewrite still shares with the plain answer, how surprising each version is to the base model (higher reads less machine-like), and how the two compare on a few habits such as *we*, *I*, contractions and sentence length.
 
+A second table shows the text after every round, from round 0 (the plain answer) to the last, and then after the check: how many words it still shares with the plain answer and how surprising it is to the base model, with a bar so the trend is visible. That surprise figure is a local stand-in for a detector. It is the signal the pipeline itself uses to choose candidates, it costs nothing and needs no service, but it is not the score a commercial detector would give.
+
 Inside the chat, `/plain` shows the plain answer again, `/report` shows what happened to each paragraph, `/stats` shows the table again, and `/quit` leaves.
 
 Only prose paragraphs are rewritten. Code blocks, lists, tables and headings in the answer are passed through untouched.

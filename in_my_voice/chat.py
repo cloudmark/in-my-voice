@@ -34,6 +34,25 @@ def statistics(voice, result):
     return rows
 
 
+def by_round(voice, result):
+    """The text after each round: [(round, words shared with the plain answer, surprise to the base model, unevenness)].
+    Round 0 is the plain answer. Surprise is the local stand-in for a detector: machine text is the text a language model
+    finds most predictable, so the number should rise as the rounds go on."""
+    plain = result['original']; mean = lambda values: sum(values) / len(values)
+    stages = [('0 (plain)', plain)] + [(str(r + 1), texts) for r, texts in enumerate(result['rounds'])] + [('checked', result['final'])]
+    return [(name, mean([guards.overlap(p, t) for p, t in zip(plain, texts)]), mean(voice.surprise(texts)), mean([guards.burstiness(t) for t in texts]))
+            for name, texts in stages]
+
+
+def show_rounds(rows):
+    low, high = min(r[2] for r in rows), max(r[2] for r in rows)
+    print(f"{'round':>10}  {'words shared':>12}  {'surprise':>8}  {'uneven':>6}  less machine-like →")
+    for name, shared, surprise, uneven in rows:
+        bar = '█' * (1 + round(24 * (surprise - low) / (high - low))) if high > low else '█'
+        print(f'{name:>10}  {shared:>12.2f}  {surprise:>8.2f}  {uneven:>6.2f}  {bar}')
+    print('(surprise is a local stand-in for a detector, not a detector score: see the README)\n')
+
+
 def show_statistics(rows):
     width = max(len(r[0]) for r in rows)
     print(f"{'':{width}}  {'plain':>10}  in my voice")
@@ -59,7 +78,7 @@ def session(voice, model, rounds=10, candidates=5, show_plain=True, save=None):
             print('\n' + last['plain'] + '\n')
             continue
         if question == '/stats' and last:
-            show_statistics(last['statistics'])
+            show_statistics(last['statistics']); show_rounds(last['by_round'])
             continue
         if question == '/report' and last:
             for row in last['report']:
@@ -80,10 +99,10 @@ def session(voice, model, rounds=10, candidates=5, show_plain=True, save=None):
         progress = lambda r, moved, total: print(f'  round {r} of {rounds}: {moved} of {total} paragraphs changed', flush=True)
         result = pipeline.run(voice, model, prose, rounds, candidates, on_round=progress)
         answer = text.join(kinds, result['final'])
-        last = {'question': question, 'plain': plain, 'answer': answer, **result, 'statistics': statistics(voice, result)}
+        last = {'question': question, 'plain': plain, 'answer': answer, **result, 'statistics': statistics(voice, result), 'by_round': by_round(voice, result)}
         changed = sum(r['action'] != 'kept' for r in result['report'])
         print(f'\n--- in my voice ({time.time() - t0:.0f}s; {changed} of {len(prose)} paragraphs rolled back or patched; /report for details) ---\n' + answer + '\n')
-        show_statistics(last['statistics'])
+        show_statistics(last['statistics']); show_rounds(last['by_round'])
         if save:
             with open(save, 'a') as f:
                 f.write(json.dumps(last, ensure_ascii=False) + '\n')
