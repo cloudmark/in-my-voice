@@ -5,8 +5,8 @@ Train a small model on your own writing, then have it rewrite a chat model's ans
 This is the code behind three posts, which explain why each step exists and what it scored:
 
 1. [I Didn't Write This Post](https://cloudmark.github.io/I-Did-Not-Write-This-Post/): the idea, and the easy way (your posts in a chat model's prompt)
-2. [I Didn't Write This Post Either](https://cloudmark.github.io/I-Did-Not-Write-This-Post-Either/): training a model on your own writing
-3. [I Still Didn't Write This Post](https://cloudmark.github.io/I-Still-Did-Not-Write-This-Post/): the detector and the pipeline
+2. [80,000 Words of Me](https://cloudmark.github.io/80000-Words-Of-Me/): training a model on your own writing
+3. [The Detector Was Not Impressed](https://cloudmark.github.io/The-Detector-Was-Not-Impressed/): the detector and the pipeline
 
 ## What it does
 
