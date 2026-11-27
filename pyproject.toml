@@ -1,0 +1,21 @@
+[project]
+name = "in-my-voice"
+version = "0.1.0"
+description = "Train a small model on your own writing, then have it rewrite an LLM's answers in your voice, with the facts checked."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["torch>=2.2", "transformers>=4.45", "peft>=0.12", "safetensors"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+in-my-voice = "in_my_voice.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["in_my_voice"]
