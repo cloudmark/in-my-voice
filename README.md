@@ -68,7 +68,9 @@ Useful options:
 | `--no-plain` | Do not print the plain answer first |
 | `--save FILE` | Append every exchange, with all rounds and the report, as JSON lines |
 
-Inside the chat, `/plain` shows the plain answer again, `/report` shows what happened to each paragraph, and `/quit` leaves.
+Every answer is followed straight away by a short table of statistics: what the check did to each paragraph, how many words the rewrite still shares with the plain answer, how surprising each version is to the base model (higher reads less machine-like), and how the two compare on a few habits such as *we*, *I*, contractions and sentence length.
+
+Inside the chat, `/plain` shows the plain answer again, `/report` shows what happened to each paragraph, `/stats` shows the table again, and `/quit` leaves.
 
 Only prose paragraphs are rewritten. Code blocks, lists, tables and headings in the answer are passed through untouched.
 
