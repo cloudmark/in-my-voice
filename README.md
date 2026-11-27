@@ -131,8 +131,8 @@ Research and study of style transfer and of AI-text detection, and writing in yo
 ## Where the ideas come from
 
 - [Xu et al., *Base Models Look Human To AI Detectors*](https://arxiv.org/abs/2605.19516), 2026: a base model with an adapter, run again and again on its own output. The starting adapter is theirs.
-- [Cheng et al., *Adversarial Paraphrasing*](https://arxiv.org/abs/2506.07001), 2025: let a detector choose among candidates. Here the base model's own surprise stands in for the detector.
-- [Wang et al., *DEPO*](https://arxiv.org/abs/2606.00392), 2026: rewrites must stay inside a fixed limit of meaning. Here a judge applies that limit after rewriting.
+- [Cheng et al., *Adversarial Paraphrasing*](https://arxiv.org/abs/2506.07001), 2025: let a detector choose the next word at every step of the writing. Here the base model's own surprise chooses among whole candidates.
+- [Wang et al., *DEPO*](https://arxiv.org/abs/2606.00392), 2026: the rewriter is trained to keep its rewrites, on average, above a fixed similarity to the original. Here a judge reads each rewrite against the original afterwards, and nothing is trained.
 
 ## Tests
 
