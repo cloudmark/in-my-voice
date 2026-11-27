@@ -2,7 +2,11 @@
 
 Train a small model on your own writing, then have it rewrite a chat model's answers so they sound like you, with the facts checked against the original.
 
-This is the code behind two posts: [I Didn't Write This Post](https://cloudmark.github.io/I-Did-Not-Write-This-Post/) and [I Didn't Write This Post Either](https://cloudmark.github.io/I-Did-Not-Write-This-Post-Either/). The posts explain why each step exists and what it scored.
+This is the code behind three posts, which explain why each step exists and what it scored:
+
+1. [I Didn't Write This Post](https://cloudmark.github.io/I-Did-Not-Write-This-Post/): the idea, and the easy way (your posts in a chat model's prompt)
+2. [I Didn't Write This Post Either](https://cloudmark.github.io/I-Did-Not-Write-This-Post-Either/): training a model on your own writing
+3. [I Still Didn't Write This Post](https://cloudmark.github.io/I-Still-Did-Not-Write-This-Post/): the detector and the pipeline
 
 ## What it does
 
